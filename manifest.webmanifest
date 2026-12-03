@@ -1,0 +1,13 @@
+{
+  "name": "iff. lyric",
+  "short_name": "lyric",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#d6d3ca",
+  "theme_color": "#d6d3ca",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

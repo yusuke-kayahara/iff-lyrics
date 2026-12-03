@@ -1,0 +1,90 @@
+/* iff. と同じ 1 色刷り: 色は paper と ink の 2 つだけ（端末がダークモードでも、いつもグレー地）。
+   見出しは太いグロテスクを詰めて大きく、小さなラベル・日付・歌詞は serif。強調は反転 */
+:root {
+  --paper: #d6d3ca;
+  --ink: #000080;
+  --grotesk: "Helvetica Neue", Helvetica, "Arial Nova", Arial, sans-serif;
+  --serif: "Times New Roman", Times, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
+  --pad: 16px;
+  color-scheme: only light;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+html { background: var(--paper); }
+body {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--grotesk);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+[hidden] { display: none !important; }
+
+/* 紙のざらつき（iff と同じ） */
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; opacity: 0.35; mix-blend-mode: multiply; z-index: 10;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 括弧の小ラベル */
+.label { font-family: var(--serif); font-weight: 400; font-size: 15px; letter-spacing: -0.03em; }
+.label:empty { display: none; }
+
+/* キー: 枠で描く。押したら反転 */
+.key {
+  font: 700 14px var(--grotesk); letter-spacing: -0.02em; color: var(--ink); background: transparent;
+  border: 2px solid var(--ink); border-radius: 2px; height: 36px; padding: 0 12px;
+}
+.key:active { background: var(--ink); color: var(--paper); }
+
+/* 頭: 上の段（ラベルと右上のキー）と、大きく詰めた見出し */
+.head { padding: 6px var(--pad) 0; border-bottom: 2px solid var(--ink); }
+.head-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 36px; }
+.labels { display: flex; gap: 10px; align-items: baseline; min-width: 0; }
+/* 見出し: 一覧・歌詞・鍵で同じ高さの箱に、文字を下に揃えて置く（下の横線がどの画面でも同じ位置に来る）。
+   曲名が長ければ 1 行に収まるまで字を小さくする（app.js の fitTitle） */
+.title {
+  height: 84px; display: flex; align-items: flex-end;
+  font-size: 84px; line-height: 1; letter-spacing: -0.085em;
+  padding-bottom: 4px; overflow: hidden;
+}
+.title span { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 0.09em; }
+.title.song { letter-spacing: -0.07em; }
+
+/* 一覧: 歌詞のある曲を大きく太く、日付は serif。歌詞のない曲は小さく薄く */
+.list { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 0 calc(24px + env(safe-area-inset-bottom)); }
+.list .group { display: block; padding: 14px var(--pad) 4px; }
+.list a {
+  display: flex; align-items: baseline; gap: 12px; padding: 5px var(--pad) 7px;
+  color: inherit; text-decoration: none; font-size: 38px; line-height: 1; letter-spacing: -0.065em;
+}
+.list a:active { background: var(--ink); color: var(--paper); }
+.list a .name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 0.08em; }
+.list a .date { font-family: var(--serif); font-weight: 400; font-size: 17px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.list a.empty { font-size: 30px; opacity: 0.38; }
+
+/* 歌詞: serif の本文 */
+.song { display: grid; min-height: 0; }
+.song textarea {
+  font-family: var(--serif); font-weight: 400; font-size: 17px; line-height: 1.6; letter-spacing: -0.04em;
+  color: var(--ink); background: transparent; border: 0; outline: 0; resize: none; caret-color: var(--ink);
+  width: 100%; height: 100%; padding: 14px var(--pad) calc(40vh + env(safe-area-inset-bottom));
+}
+
+/* 鍵 */
+.setup { padding: 28px var(--pad); overflow-y: auto; }
+.setup form { display: grid; gap: 26px; max-width: 480px; }
+.setup label { display: grid; gap: 4px; }
+.setup input {
+  font: 400 19px var(--serif); letter-spacing: 0; color: var(--ink); background: transparent;
+  border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; padding: 4px 0 6px; outline: 0; width: 100%;
+}
+.setup .submit { display: flex; align-items: center; gap: 12px; }
+.setup .key { height: 44px; min-width: 88px; font-size: 15px; }

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#d6d3ca">
+<meta name="color-scheme" content="only light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="lyric">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>lyric</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=13b726f-1796328478">
+</head>
+<body>
+<header class="head">
+  <div class="head-row">
+    <div class="labels">
+      <span id="where" class="label"></span>
+      <span id="status" class="label"></span>
+    </div>
+    <button id="settings" class="key">SETTING</button>
+    <button id="back" class="key" hidden>BACK</button>
+  </div>
+  <h1 id="title" class="title"><span>lyric</span></h1>
+</header>
+
+<main id="list" class="list" hidden></main>
+
+<main id="song" class="song" hidden>
+  <textarea id="text" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+</main>
+
+<main id="setup" class="setup" hidden>
+  <form id="setupForm">
+    <label><span class="label">(token)</span><input id="token" type="password" autocomplete="off" required></label>
+    <label><span class="label">(repository)</span><input id="repo" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" required></label>
+    <div class="submit"><button class="key" type="submit">OK</button><span id="setupStatus" class="label"></span></div>
+  </form>
+</main>
+
+<script src="merge.js?v=13b726f-1796328478"></script>
+<script src="app.js?v=13b726f-1796328478"></script>
+</body>
+</html>
